@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termômetro de churn</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Termômetro de churn</h1>
+    <p>Protótipo acadêmico para estudar cancelamentos de planos de telecomunicações.</p>
+    <p>Os campos são provisórios, e o modelo ainda não foi treinado. Use apenas dados de exemplo.</p>
+
+    <form id="prediction-form" action="{{ url_for('predict') }}" method="post">
+      <label for="tenure">Tempo de contrato (meses)</label>
+      <input id="tenure" name="tenure" type="number" min="0" step="1" value="12" required>
+
+      <label for="charges">Valor mensal (USD)</label>
+      <input id="charges" name="MonthlyCharges" type="number" min="0" step="0.01" value="65.00" required>
+
+      <label for="contract">Tipo de contrato</label>
+      <select id="contract" name="Contract" required>
+        {% for value, label in contracts.items() %}
+        <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Testar a API</button>
+    </form>
+
+    <p id="result" role="status" aria-live="polite"></p>
+    <noscript>Ative o JavaScript para testar a API pelo formulário.</noscript>
+  </main>
+</body>
+</html>
