@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termômetro de churn</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Termômetro de churn</h1>
+    <p>Estime se um contrato de telecomunicações deve ser sinalizado para revisão.</p>
+    <p>Protótipo acadêmico. Use apenas dados de exemplo: o resultado não é uma decisão sobre o cliente.</p>
+
+    <form id="prediction-form" action="{{ url_for('predict') }}" method="post">
+      <label for="tenure">Tempo de contrato (meses)</label>
+      <input id="tenure" name="tenure" type="number" min="0" max="1200" step="1" value="12" required>
+
+      <label for="charges">Valor mensal (R$)</label>
+      <input id="charges" name="MonthlyCharges" type="number" min="0" max="1000000" step="0.01" value="325.00" required>
+
+      <label for="total-charges">Valor total já pago (R$, opcional)</label>
+      <input id="total-charges" name="TotalCharges" type="number" min="0" max="1000000" step="0.01" value="3900.00">
+      <small>Valores em reais usam uma escala de demonstração, não uma cotação de câmbio.</small>
+
+      {% for field, (description, choices) in categories.items() %}
+      <label for="{{ field }}">{{ description }}</label>
+      <select id="{{ field }}" name="{{ field }}" required>
+        {% for value, label in choices.items() %}
+        <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+      {% endfor %}
+
+      <button type="submit">Classificar contrato</button>
+    </form>
+
+    <p id="result" role="status" aria-live="polite"></p>
+    <noscript>Ative o JavaScript para testar a API pelo formulário.</noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "model": "Naive Bayes",
+  "random_state": 42,
+  "test_size": 0.2,
+  "holdout_rows": 1409,
+  "dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "metrics": {
+    "accuracy": 0.7792760823278921,
+    "f1_macro": 0.7205301138737152,
+    "f1_churn": 0.5923984272608126
+  },
+  "threshold": 0.963579678851624,
+  "response_method": "predict_proba",
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "Contract",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  }
+}
